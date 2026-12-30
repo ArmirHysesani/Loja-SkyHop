@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0860d5">
+<meta name="description" content="Fluturo me Milon, mblidh yje dhe provo sfidën e ditës në SkyHop nga Hello AI Studio.">
+<link rel="icon" href="small.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="milo.webp" as="image">
+<link rel="preload" href="skyhop.webp" as="image">
+<title>SkyHop • Hello AI Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffeb3"/><stop offset=".34" stop-color="#ffed43"/><stop offset=".76" stop-color="#ffac05"/><stop offset="1" stop-color="#ff6403"/></linearGradient>
+<linearGradient id="cup"><stop stop-color="#ffa600"/><stop offset=".24" stop-color="#fff785"/><stop offset=".48" stop-color="#ffcf1a"/><stop offset=".84" stop-color="#ff9300"/><stop offset="1" stop-color="#ffca22"/></linearGradient>
+<linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#a1e6ff"/></linearGradient>
+<linearGradient id="ruby" x2="0" y2="1"><stop stop-color="#ff9774"/><stop offset=".46" stop-color="#ff5248"/><stop offset="1" stop-color="#d81a4e"/></linearGradient>
+<symbol id="star" viewBox="0 0 48 48">
+<path d="M20.5 5a4 4 0 017 0l5.2 10.1 11 1.9a3.9 3.9 0 012.1 6.6l-8 8.1 1.6 11a3.8 3.8 0 01-5.4 4l-10-5-10 5a3.8 3.8 0 01-5.4-4l1.6-11-8-8.1A3.9 3.9 0 014.3 17l11-1.9z" fill="#f37803" stroke="#923a10" stroke-width="1.6"/>
+<path d="M21.6 5Q24 1 26.4 5l5.5 10.6L43 17.4q5 .7 1.4 4.2L36 30l1.9 11q.7 4.4-3.5 2.2L24 38l-10.4 5.2q-4.2 2.2-3.5-2.2L12 30l-8.4-8.4Q0 18.1 5 17.4l11.1-1.8Z" fill="url(#gold)" stroke="#ffed65" stroke-width="1.5"/>
+<path d="M6 20l11-2q3-1 6-10" stroke="#fffde7" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="trophy" viewBox="0 0 48 48">
+<g stroke="#9d4516" stroke-width="1.8" stroke-linejoin="round" fill="url(#cup)">
+<path d="M12 7H3Q0 24 16 27v-5Q7 20 7 11h6zm24 0h9q3 17-13 20v-5q9-2 9-11h-6z"/>
+<path d="M20 23h8c-2 10-1 12 6 14v4H14v-4q9-2 6-14"/>
+<path d="M10 4h28c0 17-4 25-14 25S10 21 10 4"/>
+<rect x="8" y="2" width="32" height="5" rx="2.5" fill="url(#gold)"/>
+<rect x="11" y="38" width="26" height="7" rx="3" fill="url(#gold)"/></g>
+<path d="M14 10q.2 7 3 10" fill="none" stroke="#fffbd4" stroke-width="2.8" stroke-linecap="round"/>
+<path fill="#da670c" d="m24 9 2.1 4.6 5 1-3.6 3.4.7 5-4.2-2.3-4.2 2.3.7-5-3.6-3.4 5-1Z"/>
+</symbol>
+<symbol id="sound" viewBox="0 0 32 32"><path d="M3 12q0-2 2-2h4l7-6q2-1 2 2v20q0 3-2 2l-7-6H5q-2 0-2-2Z"/><path d="M22 11q4 5 0 10m4-15q8 10 0 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="mute" viewBox="0 0 32 32"><path d="M3 12q0-2 2-2h4l7-6q2-1 2 2v20q0 3-2 2l-7-6H5q-2 0-2-2Z"/><path d="m22 12 7 8m0-8-7 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="expand" viewBox="0 0 32 32"><path d="M5 12V7q0-2 2-2h5m8 0h5q2 0 2 2v5M5 20v5q0 2 2 2h5m8 0h5q2 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="shrink" viewBox="0 0 32 32"><path d="M4 12h8V4m8 0v8h8M4 20h8v8m8 0v-8h8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="play" viewBox="0 0 32 32"><path d="M5 5c0-3 3-4 6-2l17 10q4 3 0 6L11 29c-3 2-6 1-6-2Z"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><rect x="6" y="4" width="7" height="24" rx="2"/><rect x="19" y="4" width="7" height="24" rx="2"/></symbol>
+<symbol id="cross" viewBox="0 0 32 32"><path d="M7 7l18 18M25 7 7 25" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></symbol>
+<symbol id="shirt" viewBox="0 0 48 48">
+<path fill="url(#ruby)" stroke="#8f2052" stroke-width="2" stroke-linejoin="round" d="m4 12 11-7 9 2 9-2 11 7q3 2 1 5l-4 7q-1 2-4 1l-1.5-1v16q0 3-3 3h-17q-3 0-3-3V24L11 25q-3 1-4-1l-4-7q-2-3 1-5Z"/>
+<path stroke="#ffefd5" stroke-width="3.5" fill="#ad1d4f" d="M16 6a8 8 0 0016 0"/><path d="m4 17 6 5m34-5-6 5M13 38h22" stroke="#ffede2" fill="none" stroke-width="2.5"/>
+<use href="#star" x="16" y="16" width="16" height="16"/>
+</symbol>
+<symbol id="calendar" viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="37" rx="7" fill="url(#ice)" stroke="#365485" stroke-width="2"/><path fill="url(#ruby)" d="M5 18v-6q0-6 7-6h24q7 0 7 6v6Z"/><path d="M15 4v8M33 4v8" stroke="#5d405a" stroke-width="6" stroke-linecap="round"/><path d="M15 4v6M33 4v6" stroke="white" stroke-width="4" stroke-linecap="round"/><use href="#star" x="13" y="18" width="22" height="22"/></symbol>
+<symbol id="help" viewBox="0 0 48 48"><path d="M14 15C14 3 35 3 35 15c0 8-11 7-11 15" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"/><circle cx="24" cy="40" r="4.6" fill="#fff"/></symbol>
+<symbol id="home" viewBox="0 0 32 32"><path d="M2 15 14 4q2-2 4 0l12 11q2 3-3 3v9q0 2-2 2h-6V18h-6v11H7q-2 0-2-2v-9q-5 0-3-3"/></symbol>
+<symbol id="share" viewBox="0 0 32 32"><path d="m23 7-16 9 16 9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="7" r="5"/><circle cx="24" cy="25" r="5"/><circle cx="7" cy="16" r="5"/></symbol>
+</defs></svg>
+<main id="game" class="loading">
+<div id="bg"></div>
+<canvas id="world" aria-label="SkyHop. Prek ekranin ose shtyp tastin e hapësirës për të fluturuar."></canvas>
+<header>
+<div id="best">
+<div class="box" title="Rekordi"><svg><use href="#trophy"/></svg><strong id="bestNum" aria-label="Rekordi">0</strong></div>
+<div class="box" title="Yje gjithsej"><svg><use href="#star"/></svg><strong id="bank">0</strong></div>
+</div>
+<div id="chain" class="box" hidden><svg><use href="#star"/></svg><b id="progress">0/3</b></div>
+<div class="right">
+<button data-do="sound" aria-label="Fik zërin" title="Fik zërin"><svg><use href="#sound"/></svg></button>
+<button data-do="expand" aria-label="Ekran i plotë" title="Ekran i plotë"><svg><use href="#expand"/></svg></button>
+<button data-do="pause" aria-label="Pauzë" title="Pauzë" hidden><svg><use href="#pause"/></svg></button>
+</div>
+</header>
+<section id="menu">
+<h1><img id="logo" src="skyhop.webp" alt="SkyHop" draggable="false"></h1>
+<div id="pilot"><canvas id="hero" width="900" height="600" aria-label="Milo"></canvas></div>
+<div id="actions">
+<button class="primary" data-do="play" aria-label="Luaj"><svg><use href="#play"/></svg><span>LUAJ</span></button>
+<nav>
+<button data-do="closet" aria-label="Personazhet"><svg><use href="#shirt"/></svg><span>Personazhet</span></button>
+<button data-do="daily" aria-label="Sfida ditore"><svg><use href="#calendar"/></svg><span>Sfida ditore</span></button>
+<button data-do="help" aria-label="Si luhet"><svg><use href="#help"/></svg><span>Si luhet</span></button>
+</nav>
+</div>
+<footer><i></i>Hello AI Studio<i></i></footer>
+</section>
+<div id="score" hidden>0</div>
+<div id="hint" hidden><b id="hintTitle">Prek për të fluturuar</b><span id="hintText">ose shtyp tastin e hapësirës</span></div>
+<div id="overlay" hidden><article role="dialog" aria-modal="true" aria-labelledby="title">
+<button id="close" data-do="close" aria-label="Mbyll"><svg><use href="#cross"/></svg></button>
+<div id="content"></div>
+</article></div>
+<div id="toast" hidden role="status"></div>
+</main>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body></html>
