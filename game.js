@@ -18,6 +18,7 @@ function fx(a,b,d=.11,volume=.06,wave='sine'){
  }catch{}
 }
 let halfGate=15,reach=21,W,state='menu',mode='normal',key='best',seed,dateKey,run,player,gates,particles=[],T=0,last=0,acc=0,clock=0,baseSpeed,playerX,prevWidth,toastTimer,shieldTime=0
+const SHIELD_STARS=10
 const G=365,JUMP=-118,STEP=1/120
 function resize(){
  let w=Math.max(114,Math.round(innerWidth/innerHeight*270))
@@ -44,7 +45,7 @@ function reset(which){
  particles=[];gates=[];clock=0;shieldTime=0
  populate();display('ready');updateHUD()
  $('hintTitle').textContent=mode==='daily'?'Sfida ditore':'Prek për të fluturuar'
- $('hintText').textContent=mode==='daily'?'Prek për të nisur · Rekordi i ditës '+run.best:matchMedia('(pointer:coarse)').matches?'Mblidh 3 yje radhazi për mburojë':'ose shtyp tastin e hapësirës'
+ $('hintText').textContent=mode==='daily'?'Prek për të nisur · Rekordi i ditës '+run.best:matchMedia('(pointer:coarse)').matches?'Mblidh '+SHIELD_STARS+' yje radhazi për mburojë':'ose shtyp tastin e hapësirës'
 }
 function populate(){
  while(!gates.length||gates.at(-1).x<W+40){
@@ -58,7 +59,7 @@ function populate(){
  }
 }
 function updateHUD(){
- $('progress').textContent=run.shield?'Mburojë':run.chain+'/3'
+ $('progress').textContent=run.shield?'Mburojë':run.chain+'/'+SHIELD_STARS
  let s=$('score')
  if(s.textContent!==String(run.score)){s.textContent=run.score;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}
 }
@@ -105,7 +106,7 @@ function step(dt){
  if(Math.abs(dx)<reach&&(player.y-5<g.a||player.y+5>g.b)){damage(g);if(state==='crash')return}
  if(!g.taken&&!g.passed&&Math.hypot(dx,player.y-g.starY)<13){
  g.taken=true;run.stars++;save('stars',load('stars')+1)
- if(!run.shield&&++run.chain===3){run.chain=0;run.shield=true;fx(600,1570,.32,.1);spray(playerX,player.y,20,['#baffff','#fff'],95)}
+ if(!run.shield&&++run.chain===SHIELD_STARS){run.chain=0;run.shield=true;fx(600,1570,.32,.1);spray(playerX,player.y,20,['#baffff','#fff'],95)}
  else fx(900,1350,.16,.052)
  spray(g.x,g.starY,10,['#fff9ab','#ffbf1a'],62);updateHUD()
  }
@@ -232,14 +233,52 @@ function fullIcon(){
  let on=!!(document.fullscreenElement||document.webkitFullscreenElement),b=btn('expand')
  b.innerHTML=icon(on?'shrink':'expand');b.title=on?'Dil nga ekrani i plotë':'Ekran i plotë';b.setAttribute('aria-label',b.title)
 }
-function act(a,b){
+// Real screens have stable URLs under the same GitHub Pages directory.
+// Replays, flight taps and score changes stay inside the current screen.
+const routes={play:'luaj',daily:'sfida',install:'instalo',closet:'personazhet',help:'si-luhet'}
+const rootURL=new URL('./',location.href)
+const canRoute=/^https?:$/.test(location.protocol)
+function routeAtLocation(){
+ const requested=new URLSearchParams(location.search).get('view')
+ return Object.keys(routes).find(a=>location.pathname.endsWith('/'+routes[a]+'.html')||routes[a]===requested)
+}
+function visit(a){
+ if(!canRoute||!Object.hasOwn(routes,a))return
+ const dest=new URL(routes[a]+'.html',rootURL)
+ if(location.pathname===dest.pathname)return
+ const initial=new URLSearchParams(location.search).get('view')===routes[a]
+ const method=initial?'replaceState':'pushState'
+ const depth=initial?0:1+(history.state?.skyhopDepth||0)
+ try{history[method]({skyhopDepth:depth},'',dest)}catch{}
+}
+function returnHome(){
+ display('menu')
+ if(!canRoute||(!routeAtLocation()&&!location.search))return
+ if(history.state?.skyhopDepth&&window.top===window){history.go(-history.state.skyhopDepth);return}
+ try{history.replaceState(null,'',rootURL)}catch{}
+}
+function restoreView(){
+ const view=routeAtLocation()
+ if(view==='install'&&installation.hidden()){returnHome();return}
+ if(view)act(view,null,true)
+ else if(new URLSearchParams(location.search).has('sfida'))act('daily',null,true)
+ else display('menu')
+}
+window.addEventListener('popstate',()=>{if(ready)restoreView()})
+
+
+function act(a,b,restore=false){
  if(!ready){queued=a;return}
+ if(a==='install'&&installation.hidden())return
+ if(!restore||location.search.includes('view='))visit(a)
  if(a==='sound'){sound=!sound;save('silent',+!sound);soundIcon()}
- fx(510,660,.065,.035)
+ if(!restore)fx(510,660,.065,.035)
  switch(a){
  case 'expand':
  try{let d=document,q=document.documentElement,task=(d.fullscreenElement||d.webkitFullscreenElement)?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(q.requestFullscreen||q.webkitRequestFullscreen).call(q)
  task?.catch(()=>notice('Ekrani i plotë nuk mbështetet këtu.'))}catch{notice('Ekrani i plotë nuk mbështetet këtu.')}break
+ case 'install':installation.open(!restore);break
+ case 'installed':installation.confirmed();break
  case 'play':reset('normal');break
  case 'daily':panel('Sfida ditore','<p>'+today().split('-').reverse().join('.')+'</p><p>Sot të gjithë luajnë me të njëjtat pengesa dhe yje. Sa larg arrin?</p><div class="mini">'+icon('trophy')+'Rekordi sot · '+load('day'+today())+'</div>'+button('startDay','Nis sfidën'));break
  case 'startDay':reset('daily');break
@@ -248,11 +287,11 @@ function act(a,b){
  let i=Number(b.dataset.id),need=[0,10,30,65,100][i]-load('stars')
  if(need>0){notice(need===1?'Të duhet edhe 1 yll':'Të duhen edhe '+need+' yje');break}
  skin=i;save('skin',skin);$('toast').hidden=true;closet();break}
- case 'help':panel('Si luhet','<p>Prek ekranin, kliko ose shtyp tastin e hapësirës për t’u ngritur. Pa prekje, Milo zbret.</p><p>Kalo mes shtyllave për të fituar nga 1 pikë. Shmang retë në fund të ekranit dhe skajin e sipërm.</p><p>Kap 3 yje radhazi për një mburojë që të shpëton nga një përplasje.</p>'+button('play','Luaj'));break
+ case 'help':panel('Si luhet','<p>Prek ekranin, kliko ose shtyp tastin e hapësirës për t’u ngritur. Pa prekje, Milo zbret.</p><p>Kalo mes shtyllave për të fituar nga 1 pikë. Shmang retë në fund të ekranit dhe skajin e sipërm.</p><p>Kap '+SHIELD_STARS+' yje radhazi për një mburojë që të shpëton nga një përplasje.</p>'+button('play','Luaj'));break
  case 'pause':pause();break
  case 'resume':resume();break
- case 'close':if(state==='pause')resume();else display('menu');break
- case 'menu':display('menu');break
+ case 'close':if(state==='pause')resume();else returnHome();break
+ case 'menu':returnHome();break
  case 'retry':reset(mode);resume();break
  case 'share':share();break
  }
@@ -266,14 +305,14 @@ function tap(){
 document.addEventListener('click',e=>{
  let b=e.target.closest('button')
  if(b){b.blur();act(b.dataset.do,b)}
- else if(e.target===$('overlay')&&state==='panel')display('menu')
+ else if(e.target===$('overlay')&&state==='panel')returnHome()
 })
 world.addEventListener('pointerdown',e=>{if(ready&&e.button===0&&e.isPrimary&&['run','ready'].includes(state)){e.preventDefault();tap()}})
 document.addEventListener('keydown',e=>{
  if(e.repeat&&["Space","ArrowUp","Enter"].includes(e.code)){e.preventDefault();return}
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
  if(e.key==='Escape'||e.code==='KeyP'){
- if(state==='pause')resume();else if(state==='panel'||state==='over')display('menu');else pause()
+ if(state==='pause')resume();else if(state==='panel'||state==='over')returnHome();else pause()
  }else if(['Space','ArrowUp','Enter'].includes(e.code)){
  if(e.target.closest('button')&&e.code!=='ArrowUp')return
  e.preventDefault();tap()
@@ -286,7 +325,7 @@ resize()
 soundIcon();display('menu')
 artReady.then(()=>{
  ready=true;paint();$('game').classList.remove('loading')
- if(queued)act(queued);else if(new URLSearchParams(location.search).has('sfida'))act('daily')
+ if(queued)act(queued);else restoreView()
  requestAnimationFrame(loop)
 }).catch(()=>notice('Figurat nuk u ngarkuan. Rifresko faqen.'))
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{})
+if('serviceWorker' in navigator&&window.isSecureContext&&canRoute)navigator.serviceWorker.register('./sw.js').catch(()=>{})

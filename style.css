@@ -103,3 +103,36 @@ h1:after,#pilot:after{content:"";position:absolute;top:17%;left:52%;width:5%;asp
 @media(max-width:360px) and (min-height:551px){#best{gap:13px}.box{font-size:15px;padding-left:1.94em}.right{gap:8px}header{left:12px;right:12px}}
 #game{overflow:clip}
 html,body{height:100%;overflow:hidden}
+
+/* Separate from the gameplay controls, including in short landscape windows. */
+.installSlot{position:absolute;left:0;right:0;top:89.6%;transform:translateY(-50%);display:flex;justify-content:center;pointer-events:none}
+#installApp{pointer-events:auto;display:flex;width:auto;gap:8px;padding:0 19px;height:clamp(38px,5.25dvh,54px);border-radius:999px;font-size:clamp(15px,2dvh,21px);border:2px solid #a3edff;color:white;background:linear-gradient(#175dba,#093b92);box-shadow:inset 0 2px 1px #ffffff4f,0 3px 0 #082861,0 5px 9px #102f7a40;text-shadow:0 1.5px #082967}
+#installApp:before{display:none}
+#installApp svg{height:1.18em;width:1.18em;color:#ffe25d}
+#installSteps{text-align:left;margin:0;padding-left:26px;font-size:17px;line-height:1.45}
+#installSteps li+li{margin-top:10px}
+#installSteps li::marker{color:#1064c4;font-weight:900}
+.installNote{color:#285175;font-size:15px}
+#menu:has(#installApp:not([hidden])) footer{bottom:max(1.6dvh,env(safe-area-inset-bottom))}
+@media(max-height:720px) and (min-height:551px){
+ #menu:has(#installApp:not([hidden])) #actions{top:68%;gap:3.6dvh}
+ #menu:has(#installApp:not([hidden])) nav span{font-size:14px}
+ #menu:has(#installApp:not([hidden])) #pilot{top:43%;width:min(34dvh,62vw)}
+ #menu:has(#installApp:not([hidden])) footer{font-size:13px}
+ .installSlot{top:89%}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .installSlot{left:max(12px,env(safe-area-inset-left));right:auto;top:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:none}
+ #installApp{height:36px;padding:0 11px;font-size:14px}
+}
+@media(max-width:600px) and (max-height:550px){
+ .installSlot{left:0;right:0;bottom:12px;top:auto;transform:none}
+ #menu:has(#installApp:not([hidden])) footer{display:none}
+ #menu:has(#installApp:not([hidden])) #actions{top:63%;gap:4dvh}
+}
+@media (display-mode:standalone),(display-mode:minimal-ui),(display-mode:window-controls-overlay){#installApp{display:none}}
+#menu[inert] .installSlot{visibility:hidden}
+@media(max-width:360px) and (min-height:551px){
+ #menu nav{gap:14.3vw}
+ #menu nav span{font-size:13px}
+}

@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SkyHop">
 <meta name="theme-color" content="#0860d5">
 <meta name="description" content="Fluturo me Milon, mblidh yje dhe provo sfidën e ditës në SkyHop nga Hello AI Studio.">
 <link rel="icon" href="small.png"><link rel="apple-touch-icon" href="icon.png">
@@ -59,7 +62,7 @@
 <div class="box" title="Rekordi"><svg><use href="#trophy"/></svg><strong id="bestNum" aria-label="Rekordi">0</strong></div>
 <div class="box" title="Yje gjithsej"><svg><use href="#star"/></svg><strong id="bank">0</strong></div>
 </div>
-<div id="chain" class="box" hidden><svg><use href="#star"/></svg><b id="progress">0/3</b></div>
+<div id="chain" class="box" hidden><svg><use href="#star"/></svg><b id="progress">0/10</b></div>
 <div class="right">
 <button data-do="sound" aria-label="Fik zërin" title="Fik zërin"><svg><use href="#sound"/></svg></button>
 <button data-do="expand" aria-label="Ekran i plotë" title="Ekran i plotë"><svg><use href="#expand"/></svg></button>
@@ -77,6 +80,9 @@
 <button data-do="help" aria-label="Si luhet"><svg><use href="#help"/></svg><span>Si luhet</span></button>
 </nav>
 </div>
+<div class="installSlot">
+ <button id="installApp" data-do="install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>Instalo si aplikacion</button>
+</div>
 <footer><i></i>Hello AI Studio<i></i></footer>
 </section>
 <div id="score" hidden>0</div>
@@ -87,6 +93,17 @@
 </article></div>
 <div id="toast" hidden role="status"></div>
 </main>
+<script src="install.js"></script>
 <script src="art.js"></script>
 <script src="game.js"></script>
+<!-- Cloudflare Web Analytics • GitHub Pages -->
+<script>
+if(location.hostname==='armirhysesani.github.io'){
+ const beacon=document.createElement('script')
+ beacon.type='module'
+ beacon.src='https://static.cloudflareinsights.com/beacon.min.js'
+ beacon.setAttribute('data-cf-beacon','{"token":"8960752971d8462787c751076bed30c8"}')
+ document.body.appendChild(beacon)
+}
+</script>
 </body></html>
